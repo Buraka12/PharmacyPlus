@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://mcq5ojndhrdr"]
+
+[ext_resource type="Script" uid="uid://xh462t2n82es" path="res://scripts/inventory/ItemData.cs" id="1_rilae"]
+
+[resource]
+script = ExtResource("1_rilae")
+Id = "papatya_ozu"
+Name = "Papatya Özü"
+IconPath = "res://icon.svg"

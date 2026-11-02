@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cvp85wbu1obb7"]
+
+[ext_resource type="PackedScene" uid="uid://nuaaypt5wa21" path="res://assets/Tezgah.glb" id="1_m7cj0"]
+[ext_resource type="Script" uid="uid://c2t3o580ob2ue" path="res://scripts/Workbench.cs" id="2_l3u6m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mrk7y"]
+size = Vector3(0.90000004, 1, 2)
+
+[node name="Tezgah" unique_id=247837180 instance=ExtResource("1_m7cj0")]
+collision_layer = 5
+script = ExtResource("2_l3u6m")
+Type = 3
+
+[node name="DeskV_004" parent="." index="0" unique_id=606139766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0123922825, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1896258139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.5, 0)
+shape = SubResource("BoxShape3D_mrk7y")
