@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dvj8v3emg0u14"]
+
+[ext_resource type="Script" uid="uid://0i2vfrr3nabp" path="res://Inventory/InvSlot.cs" id="1_von2w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s7nlf"]
+bg_color = Color(0, 0, 0, 0.1254902)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5370113, 0.5370113, 0.5370113, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 5
+
+[node name="InvSlot" type="Control" unique_id=2079436528]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1112.0
+offset_bottom = -608.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_von2w")
+
+[node name="Panel" type="Panel" parent="." unique_id=1365658574]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_s7nlf")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=195273593]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

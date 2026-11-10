@@ -4,6 +4,8 @@ using System.Security.Cryptography.X509Certificates;
 
 public partial class Player : CharacterBody3D
 {
+	[Export] public Inventory inventory { get; set; }
+
 	[ExportGroup("Speed")] 
 	[Export] public float MaxSpeed = 5.0f;
 	[Export] public float Acceleration = 30.0f;
@@ -47,6 +49,11 @@ public partial class Player : CharacterBody3D
 
 	public override void _Input(InputEvent @event)
     {
+		if (Input.MouseMode != Input.MouseModeEnum.Captured)
+		{
+			return;
+		}
+
 		if (@event is InputEventMouseMotion)
 		{
 			InputEventMouseMotion motion = @event as InputEventMouseMotion;

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://cthrw4aw8fwb"]
+
+[ext_resource type="Resource" uid="uid://dtowdxjaanbar" path="res://Inventory/Items/Yarak.tres" id="1_aul01"]
+[ext_resource type="Script" uid="uid://da0i48r7unj8j" path="res://Inventory/Inventory.cs" id="2_78geo"]
+
+[resource]
+script = ExtResource("2_78geo")
+items = [ExtResource("1_aul01"), null, null, null, null, null, null, ExtResource("1_aul01")]
+metadata/_custom_type_script = "uid://da0i48r7unj8j"

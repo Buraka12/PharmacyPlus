@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://yg32uxfhtjst" path="res://scripts/Player.cs" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://c70onfy13utby" path="res://assets/chrossair.png" id="2_g2els"]
+[ext_resource type="Resource" uid="uid://cthrw4aw8fwb" path="res://Inventory/PlayerInventory.tres" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://wil512fe1thd" path="res://scenes/inv_ui.tscn" id="4_dqkch"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3vyb7"]
 albedo_color = Color(0.42762506, 0.54751265, 0.77634394, 1)
@@ -16,6 +18,7 @@ height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=1542519078 groups=["Player"]]
 script = ExtResource("1_3vyb7")
+inventory = ExtResource("2_qhqgy")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=219957586]
 
@@ -33,6 +36,8 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_g2els")
 
+[node name="Inv_UI" parent="CanvasLayer" unique_id=181116914 instance=ExtResource("4_dqkch")]
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1546048776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 material_overlay = SubResource("StandardMaterial3D_3vyb7")
@@ -46,6 +51,7 @@ shape = SubResource("CapsuleShape3D_ts7x6")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5727392, -0.31422618)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1057327368]
+fov = 65.0
 
 [node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D" unique_id=776697734]
 target_position = Vector3(0, 0, -2)
