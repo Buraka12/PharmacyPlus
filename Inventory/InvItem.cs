@@ -6,4 +6,6 @@ public partial class InvItem : Resource
 {
     [Export] public string Name { get; set; } = "";
     [Export] public Texture2D Texture { get; set; }
+
+    [Export] public NodePath modelllll { get; set; }
 }

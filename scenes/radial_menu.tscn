@@ -2,7 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://mg6wrt56mfs3" path="res://assets/Inventory.png" id="1_a2ygn"]
 [ext_resource type="Script" uid="uid://bgeqcpnjif36o" path="res://Inventory/RadialMenu.cs" id="1_q46gd"]
-[ext_resource type="PackedScene" uid="uid://dvj8v3emg0u14" path="res://scenes/inv_slot.tscn" id="2_ycxv0"]
+[ext_resource type="Resource" uid="uid://cthrw4aw8fwb" path="res://Inventory/PlayerInventory.tres" id="2_utfqp"]
+[ext_resource type="PackedScene" uid="uid://dvj8v3emg0u14" path="res://scenes/inv_UIslot.tscn" id="2_ycxv0"]
 
 [node name="RadialMenu" type="Control" unique_id=300118834]
 layout_mode = 3
@@ -12,6 +13,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q46gd")
+inventory = ExtResource("2_utfqp")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=773328528]
 layout_mode = 1
@@ -51,7 +53,7 @@ offset_bottom = -180.0
 [node name="InvSlot2" parent="Slots" unique_id=498838694 instance=ExtResource("2_ycxv0")]
 layout_mode = 1
 offset_left = 98.99495
-offset_top = -98.99496
+offset_top = -98.994965
 offset_right = 58.99495
 offset_bottom = -138.99493
 
@@ -76,7 +78,7 @@ offset_bottom = 100.0
 
 [node name="InvSlot6" parent="Slots" unique_id=577334341 instance=ExtResource("2_ycxv0")]
 layout_mode = 1
-offset_left = -98.99496
+offset_left = -98.994965
 offset_top = 98.99495
 offset_right = -138.99493
 offset_bottom = 58.99495
@@ -84,13 +86,13 @@ offset_bottom = 58.99495
 [node name="InvSlot7" parent="Slots" unique_id=75074712 instance=ExtResource("2_ycxv0")]
 layout_mode = 1
 offset_left = -140.0
-offset_top = 1.8793107e-05
+offset_top = 1.9091874e-05
 offset_right = -180.0
 offset_bottom = -39.999977
 
 [node name="InvSlot8" parent="Slots" unique_id=1271712012 instance=ExtResource("2_ycxv0")]
 layout_mode = 1
 offset_left = -98.995026
-offset_top = -98.99508
+offset_top = -98.99509
 offset_right = -138.99484
 offset_bottom = -138.99484

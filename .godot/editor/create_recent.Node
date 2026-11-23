@@ -1,9 +1,9 @@
+Label
 Control
 TextureRect
 Panel
 ColorRect
 GridContainer
-Label
 TextureButton
 CanvasLayer
 CollisionShape3D
@@ -12,4 +12,3 @@ Node3D
 MeshInstance3D
 RayCast3D
 CharacterBody3D
-CSGBox3D

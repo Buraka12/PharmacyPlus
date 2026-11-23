@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://xwqptjuq10y" path="res://Inventory/InvUi.cs" id="1_wefod"]
 [ext_resource type="Texture2D" uid="uid://mg6wrt56mfs3" path="res://assets/Inventory.png" id="2_tmo6b"]
-[ext_resource type="PackedScene" uid="uid://dvj8v3emg0u14" path="res://scenes/inv_slot.tscn" id="3_tmo6b"]
-[ext_resource type="PackedScene" uid="uid://c0m4s0br24hk0" path="res://scenes/radial_menu.tscn" id="4_t08ue"]
+[ext_resource type="PackedScene" uid="uid://dvj8v3emg0u14" path="res://scenes/inv_UIslot.tscn" id="3_tmo6b"]
 
 [node name="Inv_UI" type="Control" unique_id=181116914]
 layout_mode = 3
@@ -85,6 +84,3 @@ offset_left = 47.0
 offset_top = 48.0
 offset_right = -267.0
 offset_bottom = -266.0
-
-[node name="RadialMenu" parent="." unique_id=300118834 instance=ExtResource("4_t08ue")]
-layout_mode = 1

@@ -30,7 +30,7 @@ project/assembly_name="PharmachyPLus"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/RadialMenu/plugin.cfg")
+enabled=PackedStringArray()
 
 [global_group]
 

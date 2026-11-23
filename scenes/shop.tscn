@@ -147,7 +147,10 @@ visible = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_012/StaticBody3D" index="0" unique_id=1333703253]
 shape = SubResource("ConcavePolygonShape3D_heatd")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_014" parent_id_path=PackedInt32Array(936960843) index="0" unique_id=2087369591]
+[node name="Cube_014" parent="." index="10" unique_id=936960843]
+visible = false
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_014" index="0" unique_id=2087369591]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_014/StaticBody3D" index="0" unique_id=259943626]
 shape = SubResource("ConcavePolygonShape3D_1v8qu")
@@ -206,8 +209,7 @@ shape = SubResource("ConcavePolygonShape3D_aa4hd")
 shape = SubResource("ConcavePolygonShape3D_68utx")
 
 [node name="Plane" parent="." index="21" unique_id=1214047736]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.033887386, 4)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Plane" index="0" unique_id=1326703981]
 

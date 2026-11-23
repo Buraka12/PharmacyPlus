@@ -126,5 +126,10 @@ public partial class Player : CharacterBody3D
 		velocity += GetGravity() * multiplier * (float)delta;
 	}
 
+
+	public void Collect(InvItem item)
+	{
+		inventory?.insert(item);
+	}
     
 }

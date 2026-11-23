@@ -1,19 +1,13 @@
 using Godot;
 using System;
 
-public partial class InvSlot : Control
+
+[GlobalClass]
+public partial class InvSlot : Resource
 {
-    //update item texture func
-    public void Updateitem(InvItem item)
-    {
-        TextureRect textureRect = GetNode<TextureRect>("Panel/TextureRect");
-        if (item != null)
-        {
-            textureRect.Texture = item.Texture;
-        }
-        else
-        {
-            textureRect.Texture = null;
-        }
-    }
+    
+    [Export] public InvItem item {get;set;}
+    [Export] public int amount {get;set;}
+
+
 }

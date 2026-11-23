@@ -1,66 +1,83 @@
 using Godot;
 using System;
-using System.Security.Cryptography.X509Certificates;
+using System.Linq;
 
-[Tool]
 public partial class RadialMenu : Control
 {
-    
-    public Control s;
-    private float radius = 140f;
+    [Export] public Inventory inventory { get; set; }
+    public InvUISlot[] s;
 
-    [Export]
-    public float Radius
-    {
-        get => radius;
-        set
-        {
-            radius = value;
-            ArrangeSlots();
-        }
-        
-    }   
-
+    public bool isOpen { get; set; } = false;
+    [Export] private float radius = 140f;
 
     public override void _Ready()
     {
-        s = GetNode<Control>("Slots");
+        if (inventory == null)
+        {
+            inventory = GD.Load<Inventory>("res://Inventory/PlayerInventory.tres");
+        }
+
+        s = GetNode<Control>("Slots").GetChildren().OfType<InvUISlot>().ToArray();
+
+        if (inventory != null)
+        {
+            inventory.OnUpdate += UpdateSlots;
+        }
+
         ArrangeSlots();
+        UpdateSlots();
+        Visible = isOpen;
     }
 
+    public override void _ExitTree()
+    {
+        if (inventory != null)
+        {
+            inventory.OnUpdate -= UpdateSlots;
+        }
+    }
+
+    public override void _Process(double delta)
+    {
+        if (Input.IsActionJustPressed("inventory"))
+        {
+            ToggleInventory();
+        }
+    }
+
+    public void ToggleInventory()
+    {
+        isOpen = !isOpen;
+        Visible = isOpen;
+        Input.MouseMode = isOpen ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+    }
+
+    public void UpdateSlots()
+    {
+        if (s == null || inventory == null || inventory.slots == null) return;
+
+        int count = Mathf.Min(s.Length, inventory.slots.Length);
+        for (int i = 0; i < count; i++)
+        {
+            s[i].Updateitem(inventory.slots[i]);
+        }
+    }
 
     public void ArrangeSlots()
     {
-        s = GetNode<Control>("Slots");
-        var slots = new System.Collections.Generic.List<Control>();
-        foreach (Node child in s.GetChildren())
-        {
-            // Arka plan resmi hariç, sadece slot panellerini al
-            if (child is Control control)
-            {
-                GD.Print("zort");
-                slots.Add(control);
-            }
-        }
+        if (s == null || s.Length == 0) return;
 
-        int slotCount = slots.Count;
-        if (slotCount == 0) return;
-
-        // Her slot arasındaki açı (8 slot için 45 derece = PI / 4 radyan)
-        float angleStep = Mathf.Tau / slotCount; // Tau = 2 * PI (360 derece)
-        float startAngle = -Mathf.Pi / 2f;      // -90 derece (Saat 12 yönü)
+        int slotCount = s.Length;
+        float angleStep = Mathf.Tau / slotCount;
+        float startAngle = -Mathf.Pi / 2f;
 
         for (int i = 0; i < slotCount; i++)
         {
             float currentAngle = startAngle + (i * angleStep);
-
-            // Çember üzerindeki koordinat
             float x = Mathf.Cos(currentAngle) * radius;
             float y = Mathf.Sin(currentAngle) * radius;
 
-            Control slot = slots[i];
-            
-            // Slotun sol üst köşesini değil, tam merkezini hizada tutmak için:
+            Control slot = s[i];
             slot.Position = new Vector2(x, y) - (slot.Size / 2f);
         }
     }
