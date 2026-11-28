@@ -3,6 +3,7 @@
 [ext_resource type="Resource" uid="uid://bvbqlaq823fso" path="res://Inventory/Items/Ot.tres" id="2_4jx6n"]
 [ext_resource type="Script" uid="uid://da0i48r7unj8j" path="res://Inventory/Inventory.cs" id="2_78geo"]
 [ext_resource type="Script" uid="uid://c7df1hhbs17mm" path="res://Inventory/InvSlot.cs" id="3_1mxdw"]
+[ext_resource type="Resource" uid="uid://dtowdxjaanbar" path="res://Inventory/Items/Yarak.tres" id="4_4jx6n"]
 
 [sub_resource type="Resource" id="Resource_monnd"]
 script = ExtResource("3_1mxdw")
@@ -12,6 +13,8 @@ metadata/_custom_type_script = "uid://c7df1hhbs17mm"
 
 [sub_resource type="Resource" id="Resource_4pgxo"]
 script = ExtResource("3_1mxdw")
+item = ExtResource("4_4jx6n")
+amount = 2
 metadata/_custom_type_script = "uid://c7df1hhbs17mm"
 
 [sub_resource type="Resource" id="Resource_rqyq8"]

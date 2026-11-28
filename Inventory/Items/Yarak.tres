@@ -7,4 +7,5 @@
 script = ExtResource("1_bbwbo")
 Name = "Yarak"
 Texture = ExtResource("1_8bbry")
+model3d = null
 metadata/_custom_type_script = "uid://hly7j8wb72dl"

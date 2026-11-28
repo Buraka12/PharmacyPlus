@@ -1,14 +1,4 @@
-res://Inventory/Inventory.cs
-res://scenes/inv_UIslot.tscn
-res://assets/Outline.gdshader
-res://scripts/eye.gdshader
-res://Inventory/RadialMenu.cs
-res://scripts/Workbench.cs
-res://scripts/Player.cs
-res://scripts/GameManager.cs
-res://Inventory/InvUISlot.cs
-res://Inventory/InvItem.cs
-res://Inventory/InvSlot.cs
 res://scenes/player.tscn
 res://Inventory/PlayerInventory.tres
-res://scenes/radial_menu.tscn
+res://assets/Outline.gdshader
+res://scripts/eye.gdshader

@@ -10,24 +10,72 @@ public partial class RadialMenu : Control
     public bool isOpen { get; set; } = false;
     [Export] private float radius = 140f;
 
+    private Vector2 virtualCursor = Vector2.Zero;
+
+    [Export] private float maxCursorDistance = 100f;
+    [Export] private float deadzone = 15f;
+
+    private int selectedIndex = -1;
+
+    private Control PivotPoint;
+
     public override void _Ready()
-    {
+    {   
+        PivotPoint = GetNode<Control>("PivotPoint");
+        s = GetNode<Control>("Slots").GetChildren().OfType<InvUISlot>().ToArray();
+
         if (inventory == null)
         {
             inventory = GD.Load<Inventory>("res://Inventory/PlayerInventory.tres");
         }
-
-        s = GetNode<Control>("Slots").GetChildren().OfType<InvUISlot>().ToArray();
-
-        if (inventory != null)
+        else
         {
             inventory.OnUpdate += UpdateSlots;
         }
+        
 
         ArrangeSlots();
         UpdateSlots();
         Visible = isOpen;
     }
+
+    public override void _Input(InputEvent @event)
+    {
+        if(!isOpen){return;}
+
+        if (@event is InputEventMouseMotion motion)
+        {
+            virtualCursor += motion.Relative;
+            virtualCursor = virtualCursor.LimitLength(maxCursorDistance);
+            UpdateSection();
+        }
+    }
+
+    public void UpdateSection()
+    {
+        if(virtualCursor.Length() < deadzone)
+        {
+            PivotPoint.Visible = false;
+
+            return;
+        }
+
+        float angle=virtualCursor.Angle();
+        PivotPoint.Rotation = angle;
+        PivotPoint.Visible = true;
+
+        float angleStep = Mathf.Tau / s.Length;
+        float shifted = angle + (Mathf.Pi / 2f) + (angleStep / 2f);
+        float normalized = Mathf.PosMod(shifted, Mathf.Tau);
+        int newIndex = Mathf.FloorToInt(normalized / angleStep);
+        
+        if (newIndex != selectedIndex)
+        {
+            selectedIndex = newIndex;
+        }
+
+    }
+
 
     public override void _ExitTree()
     {
@@ -41,15 +89,30 @@ public partial class RadialMenu : Control
     {
         if (Input.IsActionJustPressed("inventory"))
         {
-            ToggleInventory();
+            openInventory();
+        }
+        if (Input.IsActionJustReleased("inventory"))
+        {
+            closeInventory();
         }
     }
 
-    public void ToggleInventory()
+
+    public void openInventory()
     {
-        isOpen = !isOpen;
+        isOpen = true;
         Visible = isOpen;
-        Input.MouseMode = isOpen ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        virtualCursor = Vector2.Zero;
+        selectedIndex = -1;
+        PivotPoint.Visible=false;
+
+    }
+    
+    public void closeInventory()
+    {
+        isOpen = false;
+        Visible = isOpen;
+        GD.Print(inventory.slots[selectedIndex].item.Name + " || " + inventory.slots[selectedIndex].amount);
     }
 
     public void UpdateSlots()

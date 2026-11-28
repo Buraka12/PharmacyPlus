@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvj8v3emg0u14"]
 
-[ext_resource type="Script" uid="uid://daqrq55o0ylao" path="res://Inventory/InvUIslot.cs" id="1_monnd"]
+[ext_resource type="Script" uid="uid://daqrq55o0ylao" path="res://Inventory/InvUISlot.cs" id="1_monnd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s7nlf"]
 bg_color = Color(0, 0, 0, 0.1254902)

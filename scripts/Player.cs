@@ -22,9 +22,11 @@ public partial class Player : CharacterBody3D
 	private RayCast3D InteractionRay;
 	private IInteractable curr_target;
 
+	private RadialMenu radialMenu;
+
     public override void _Ready()
 	{
-		
+		radialMenu = GetNode<RadialMenu>("CanvasLayer/RadialMenu");
 		head = GetNode<Node3D>("Head");
 		InteractionRay = GetNode<RayCast3D>("Head/Camera3D/InteractionRay");
 
@@ -49,6 +51,8 @@ public partial class Player : CharacterBody3D
 
 	public override void _Input(InputEvent @event)
     {
+		if (radialMenu != null && radialMenu.isOpen) {return;};
+
 		if (Input.MouseMode != Input.MouseModeEnum.Captured)
 		{
 			return;
