@@ -19,6 +19,8 @@ public partial class RadialMenu : Control
 
     private Control PivotPoint;
 
+    public event Action<int> OnSlotSelected;
+
     public override void _Ready()
     {
         PivotPoint = GetNode<Control>("PivotPoint");
@@ -28,7 +30,7 @@ public partial class RadialMenu : Control
         {
             inventory = GD.Load<Inventory>("res://Inventory/PlayerInventory.tres");
         }
-        else
+        if (inventory != null)
         {
             inventory.OnUpdate += UpdateSlots;
         }
@@ -61,9 +63,8 @@ public partial class RadialMenu : Control
         }
 
         float angle = virtualCursor.Angle();
-        PivotPoint.Rotation = angle;
         PivotPoint.Visible = true;
-
+        
         float angleStep = Mathf.Tau / s.Length;
         float shifted = angle + (Mathf.Pi / 2f) + (angleStep / 2f);
         float normalized = Mathf.PosMod(shifted, Mathf.Tau);
@@ -71,6 +72,8 @@ public partial class RadialMenu : Control
 
         if (newIndex != selectedIndex)
         {
+            float snappedAngle = (-Mathf.Pi / 2f) + (newIndex * angleStep);
+            PivotPoint.Rotation = snappedAngle;
             selectedIndex = newIndex;
         }
 
@@ -112,14 +115,9 @@ public partial class RadialMenu : Control
     {
         isOpen = false;
         Visible = isOpen;
-        if (selectedIndex >= 0 && selectedIndex <= inventory.slots.Length)
+        if (selectedIndex < inventory.slots.Length)
         {
-
-            InvSlot chosenSlot = inventory.slots[selectedIndex];
-            if (chosenSlot != null && chosenSlot.item != null)
-            {
-                GD.Print(inventory.slots[selectedIndex].item.Name + " || " + inventory.slots[selectedIndex].amount);
-            }
+            OnSlotSelected?.Invoke(selectedIndex);
         }
     }
 

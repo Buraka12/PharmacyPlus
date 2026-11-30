@@ -24,13 +24,20 @@ public partial class Player : CharacterBody3D
 
 	private RadialMenu radialMenu;
 
+	private Node3D handsocket;
+	private Node3D currHandModel;
+	private int equipedIndex = -1;
+
     public override void _Ready()
 	{
+		handsocket = GetNode<Node3D>("Head/HandSocket");
 		radialMenu = GetNode<RadialMenu>("CanvasLayer/RadialMenu");
 		head = GetNode<Node3D>("Head");
 		InteractionRay = GetNode<RayCast3D>("Head/Camera3D/InteractionRay");
-
+		
 		Input.MouseMode = Input.MouseModeEnum.Captured;
+
+		radialMenu.OnSlotSelected += EquipSlot;
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -65,6 +72,29 @@ public partial class Player : CharacterBody3D
 			head.Rotation = new Vector3(Mathf.Clamp(head.Rotation.X - motion.Relative.Y / 1000 * Sens,Mathf.DegToRad(-85) ,Mathf.DegToRad(85)) , head.Rotation.Y , head.Rotation.Z);
 		}
     }
+
+	public void EquipSlot(int Index)
+	{
+		if(Index == equipedIndex && Index != -1){return;}
+		
+		if (currHandModel != null)
+		{
+			currHandModel.QueueFree();
+			currHandModel = null;
+		}
+
+		equipedIndex = Index;
+
+		if(Index < 0){return;}
+
+		var eqSlot = inventory.slots[Index];
+		if(eqSlot != null && eqSlot.item != null && eqSlot.item.model3d != null)
+		{
+			currHandModel = eqSlot.item.model3d.Instantiate<Node3D>();
+			handsocket.AddChild(currHandModel);
+		}
+		else{return;}
+	}
 
 	private void handleInteract()
 	{
@@ -135,5 +165,11 @@ public partial class Player : CharacterBody3D
 	{
 		inventory?.insert(item);
 	}
-    
+
+
+    public override void _ExitTree()
+    {
+		radialMenu.OnSlotSelected -= EquipSlot;
+    }
+
 }

@@ -7,7 +7,8 @@ public enum StationType
     Yatak,
     Mikser,
     Ekstraksiyon,
-    Satış
+    Satış,
+    Vent
 }
 
 public partial class Workbench : StaticBody3D, IInteractable 
@@ -71,6 +72,8 @@ public partial class Workbench : StaticBody3D, IInteractable
                 break;
             case StationType.Ekstraksiyon:
                 exteract();
+                break;
+            case StationType.Vent:
                 break;
         }
     }

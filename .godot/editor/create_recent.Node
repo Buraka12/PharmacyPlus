@@ -1,3 +1,7 @@
+MeshInstance3D
+Node3D
+StaticBody3D
+Area3D
 Control
 TextureRect
 Label
@@ -7,8 +11,4 @@ GridContainer
 TextureButton
 CanvasLayer
 CollisionShape3D
-StaticBody3D
-Node3D
-MeshInstance3D
 RayCast3D
-CharacterBody3D
