@@ -13,14 +13,14 @@ public partial class RadialMenu : Control
     private Vector2 virtualCursor = Vector2.Zero;
 
     [Export] private float maxCursorDistance = 100f;
-    [Export] private float deadzone = 15f;
+    [Export] private float deadzone = 30f;
 
     private int selectedIndex = -1;
 
     private Control PivotPoint;
 
     public override void _Ready()
-    {   
+    {
         PivotPoint = GetNode<Control>("PivotPoint");
         s = GetNode<Control>("Slots").GetChildren().OfType<InvUISlot>().ToArray();
 
@@ -32,7 +32,7 @@ public partial class RadialMenu : Control
         {
             inventory.OnUpdate += UpdateSlots;
         }
-        
+
 
         ArrangeSlots();
         UpdateSlots();
@@ -41,7 +41,7 @@ public partial class RadialMenu : Control
 
     public override void _Input(InputEvent @event)
     {
-        if(!isOpen){return;}
+        if (!isOpen) { return; }
 
         if (@event is InputEventMouseMotion motion)
         {
@@ -53,14 +53,14 @@ public partial class RadialMenu : Control
 
     public void UpdateSection()
     {
-        if(virtualCursor.Length() < deadzone)
+        if (virtualCursor.Length() < deadzone)
         {
             PivotPoint.Visible = false;
-
+            selectedIndex = -1;
             return;
         }
 
-        float angle=virtualCursor.Angle();
+        float angle = virtualCursor.Angle();
         PivotPoint.Rotation = angle;
         PivotPoint.Visible = true;
 
@@ -68,7 +68,7 @@ public partial class RadialMenu : Control
         float shifted = angle + (Mathf.Pi / 2f) + (angleStep / 2f);
         float normalized = Mathf.PosMod(shifted, Mathf.Tau);
         int newIndex = Mathf.FloorToInt(normalized / angleStep);
-        
+
         if (newIndex != selectedIndex)
         {
             selectedIndex = newIndex;
@@ -104,15 +104,23 @@ public partial class RadialMenu : Control
         Visible = isOpen;
         virtualCursor = Vector2.Zero;
         selectedIndex = -1;
-        PivotPoint.Visible=false;
+        PivotPoint.Visible = false;
 
     }
-    
+
     public void closeInventory()
     {
         isOpen = false;
         Visible = isOpen;
-        GD.Print(inventory.slots[selectedIndex].item.Name + " || " + inventory.slots[selectedIndex].amount);
+        if (selectedIndex >= 0 && selectedIndex <= inventory.slots.Length)
+        {
+
+            InvSlot chosenSlot = inventory.slots[selectedIndex];
+            if (chosenSlot != null && chosenSlot.item != null)
+            {
+                GD.Print(inventory.slots[selectedIndex].item.Name + " || " + inventory.slots[selectedIndex].amount);
+            }
+        }
     }
 
     public void UpdateSlots()
