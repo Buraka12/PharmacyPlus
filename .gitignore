@@ -52,3 +52,14 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Godot 4+ specific ignores
+.godot/
+.mono/
+*.translation
+
+# IDE / Editor settings
+.vscode/
+.vs/
+.idea/
+*.user

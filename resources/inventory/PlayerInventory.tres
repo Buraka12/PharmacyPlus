@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://cthrw4aw8fwb"]
+
+[ext_resource type="Resource" uid="uid://bvbqlaq823fso" path="res://resources/items/Ot.tres" id="2_4jx6n"]
+[ext_resource type="Script" uid="uid://da0i48r7unj8j" path="res://scripts/Inventory/Inventory.cs" id="2_78geo"]
+[ext_resource type="Script" uid="uid://c7df1hhbs17mm" path="res://scripts/Inventory/InvSlot.cs" id="3_1mxdw"]
+
+[sub_resource type="Resource" id="Resource_monnd"]
+script = ExtResource("3_1mxdw")
+item = ExtResource("2_4jx6n")
+amount = 2
+metadata/_custom_type_script = "uid://c7df1hhbs17mm"
+
+[sub_resource type="Resource" id="Resource_4pgxo"]
+script = ExtResource("3_1mxdw")
+metadata/_custom_type_script = "uid://c7df1hhbs17mm"
+
+[sub_resource type="Resource" id="Resource_rqyq8"]
+script = ExtResource("3_1mxdw")
+metadata/_custom_type_script = "uid://c7df1hhbs17mm"
+
+[sub_resource type="Resource" id="Resource_43b78"]
+script = ExtResource("3_1mxdw")
+metadata/_custom_type_script = "uid://c7df1hhbs17mm"
+
+[sub_resource type="Resource" id="Resource_ed4w5"]
+script = ExtResource("3_1mxdw")
+metadata/_custom_type_script = "uid://c7df1hhbs17mm"
+
+[sub_resource type="Resource" id="Resource_wtm7j"]
+script = ExtResource("3_1mxdw")
+metadata/_custom_type_script = "uid://c7df1hhbs17mm"
+
+[sub_resource type="Resource" id="Resource_61sgy"]
+script = ExtResource("3_1mxdw")
+item = ExtResource("2_4jx6n")
+amount = 16
+metadata/_custom_type_script = "uid://c7df1hhbs17mm"
+
+[sub_resource type="Resource" id="Resource_4k4km"]
+script = ExtResource("3_1mxdw")
+metadata/_custom_type_script = "uid://c7df1hhbs17mm"
+
+[resource]
+script = ExtResource("2_78geo")
+slots = [SubResource("Resource_monnd"), SubResource("Resource_4pgxo"), SubResource("Resource_rqyq8"), SubResource("Resource_43b78"), SubResource("Resource_ed4w5"), SubResource("Resource_wtm7j"), SubResource("Resource_61sgy"), SubResource("Resource_4k4km")]
+metadata/_custom_type_script = "uid://da0i48r7unj8j"

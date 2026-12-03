@@ -1,6 +1,6 @@
-MeshInstance3D
 Node3D
 StaticBody3D
+MeshInstance3D
 Area3D
 Control
 TextureRect

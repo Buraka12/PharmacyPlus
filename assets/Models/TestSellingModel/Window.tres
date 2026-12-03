@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://lxwuj5efhmht"]
+
+[ext_resource type="Texture2D" uid="uid://cacl8re4pd0hm" path="res://assets/Models/TestSellingModel/SatısNoktası_WindowTexture.png" id="1_07sym"]
+
+[resource]
+resource_name = "Window"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_07sym")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0

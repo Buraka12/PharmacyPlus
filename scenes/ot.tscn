@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://cpu4gtwb2d4l6"]
-
-[ext_resource type="PackedScene" uid="uid://f7mmblbsq36f" path="res://assets/crops_leafsStageA.glb" id="1_wr4j1"]
-
-[node name="crops_leafsStageA2" unique_id=386748847 instance=ExtResource("1_wr4j1")]

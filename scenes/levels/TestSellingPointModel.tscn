@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d3hb0wphdbmcq"]
+
+[ext_resource type="PackedScene" uid="uid://b23cd5487au3l" path="res://assets/Models/TestSellingModel/SatısNoktası.glb" id="1_ag4u3"]
+
+[node name="SatısNoktası" unique_id=1087625814 instance=ExtResource("1_ag4u3")]
+
+[node name="DeskV_004" parent="." index="8" unique_id=1058022536]
+visible = false

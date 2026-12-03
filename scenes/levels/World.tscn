@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cvixwov3cvyir"]
+
+[ext_resource type="PackedScene" uid="uid://db3wu0cd0a1wj" path="res://scenes/Player/Player.tscn" id="1_1mg1y"]
+[ext_resource type="PackedScene" uid="uid://dgqwg2dq5pw1x" path="res://scenes/levels/TestShopModel.tscn" id="2_nhw2q"]
+[ext_resource type="PackedScene" uid="uid://cvp85wbu1obb7" path="res://scenes/props/SellingWorkBench.tscn" id="4_xrdug"]
+[ext_resource type="PackedScene" uid="uid://d3hb0wphdbmcq" path="res://scenes/levels/TestSellingPointModel.tscn" id="5_abf5c"]
+[ext_resource type="PackedScene" uid="uid://dtch48oi8aub2" path="res://scenes/props/Vent.tscn" id="6_0ekff"]
+[ext_resource type="PackedScene" uid="uid://bnq5jm3ftf3qv" path="res://scenes/props/FuseBox.tscn" id="7_puasx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nnsk1"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_rwgxs"]
+sky_material = SubResource("ProceduralSkyMaterial_nnsk1")
+
+[sub_resource type="Environment" id="Environment_4wyf3"]
+background_mode = 2
+sky = SubResource("Sky_rwgxs")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 4
+tonemap_exposure = 1.12
+tonemap_agx_white = 16.0
+ssao_enabled = true
+ssao_radius = 1.4
+ssao_intensity = 2.4
+glow_enabled = true
+glow_blend_mode = 2
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_mode = 1
+fog_density = 1.0
+fog_aerial_perspective = 0.5
+
+[node name="World" type="Node3D" unique_id=327985678]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2082968194]
+transform = Transform3D(0.7767803, -0.2889386, 0.5595774, -0.6297717, -0.35638595, 0.69020045, -2.5669745e-08, -0.8885401, -0.45879897, 0, 12, 0)
+light_color = Color(1, 0.96000004, 0.76, 1)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=269850311]
+environment = SubResource("Environment_4wyf3")
+
+[node name="Player" parent="." unique_id=1542519078 instance=ExtResource("1_1mg1y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6530333, -2.9802322e-08, 5.150511)
+
+[node name="Shop_BlockOutVersion" parent="." unique_id=369125989 instance=ExtResource("2_nhw2q")]
+
+[node name="TestSellingPoint" parent="." unique_id=1087625814 instance=ExtResource("5_abf5c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+
+[node name="WorkBenches" type="Node3D" parent="." unique_id=1819325337]
+
+[node name="Selling WorkBench" parent="WorkBenches" unique_id=247837180 instance=ExtResource("4_xrdug")]
+
+[node name="Props" type="Node3D" parent="." unique_id=1953957684]
+
+[node name="Vent" parent="Props" unique_id=1566003889 instance=ExtResource("6_0ekff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.302617, 1.2, 3)
+Type = 1
+
+[node name="FuseBox" parent="Props" unique_id=2095535495 instance=ExtResource("7_puasx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5122126, 1.3, 5)

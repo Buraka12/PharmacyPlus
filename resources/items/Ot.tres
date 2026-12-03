@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="InvItem" format=3 uid="uid://bvbqlaq823fso"]
+
+[ext_resource type="Texture2D" uid="uid://b06t0lv6376s8" path="res://assets/Models/items/Leaf/Sprite-0002.png" id="1_8aytr"]
+[ext_resource type="PackedScene" uid="uid://cpu4gtwb2d4l6" path="res://resources/items/ot.tscn" id="2_04i0j"]
+[ext_resource type="Script" uid="uid://hly7j8wb72dl" path="res://scripts/Inventory/InvItem.cs" id="2_npvwr"]
+
+[resource]
+script = ExtResource("2_npvwr")
+Name = "Ot"
+Texture = ExtResource("1_8aytr")
+model3d = ExtResource("2_04i0j")
+metadata/_custom_type_script = "uid://hly7j8wb72dl"

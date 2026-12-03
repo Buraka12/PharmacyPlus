@@ -28,6 +28,9 @@ public partial class Player : CharacterBody3D
 	private Node3D currHandModel;
 	private int equipedIndex = -1;
 
+	private Vector3 defaultHandPos;
+	private Vector3 hiddenHandPos;
+
     public override void _Ready()
 	{
 		handsocket = GetNode<Node3D>("Head/HandSocket");
@@ -36,8 +39,12 @@ public partial class Player : CharacterBody3D
 		InteractionRay = GetNode<RayCast3D>("Head/Camera3D/InteractionRay");
 		
 		Input.MouseMode = Input.MouseModeEnum.Captured;
-
 		radialMenu.OnSlotSelected += EquipSlot;
+
+		defaultHandPos = handsocket.Position;
+		hiddenHandPos = defaultHandPos + new Vector3 (0,-0.5f,0);
+		GD.Print(defaultHandPos);
+		GD.Print(hiddenHandPos);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -73,12 +80,21 @@ public partial class Player : CharacterBody3D
 		}
     }
 
+
+	// Tween animations aren't ready 
 	public void EquipSlot(int Index)
 	{
 		if(Index == equipedIndex && Index != -1){return;}
 		
 		if (currHandModel != null)
 		{
+			/*
+			var handtween = CreateTween();
+			handtween.SetParallel(true);
+			handtween.TweenProperty(handsocket,"position",hiddenHandPos,0.2f)
+				.SetTrans(Tween.TransitionType.Cubic)
+				.SetEase(Tween.EaseType.Out);
+			*/
 			currHandModel.QueueFree();
 			currHandModel = null;
 		}
@@ -133,7 +149,7 @@ public partial class Player : CharacterBody3D
 	{
 		Vector2 inputDir = Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
 		Vector3 direction = (Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
-		// Yatay hızı tek bir vektör olarak hedefe doğru ilerlet (eksen eksen yapmak eğri yol oluşturur)
+
 		Vector3 horizontalVelocity = new Vector3(velocity.X, 0, velocity.Z);
 		Vector3 targetVelocity = direction != Vector3.Zero ? direction * MaxSpeed : Vector3.Zero;
 		float rate = direction != Vector3.Zero ? Acceleration : Friction;

@@ -4,11 +4,10 @@ using Godot;
 
 public enum StationType
 {
-    Yatak,
-    Mikser,
-    Ekstraksiyon,
-    Satış,
-    Vent
+    Bed,
+    Mixer,
+    Extractor,
+    Seller,
 }
 
 public partial class Workbench : StaticBody3D, IInteractable 
@@ -18,7 +17,7 @@ public partial class Workbench : StaticBody3D, IInteractable
 
     [Export] private StationType Type;
 
-    private bool uyuyorMu = false;
+    private bool issleeping = false;
 
     public override void _Ready()
     {
@@ -26,7 +25,7 @@ public partial class Workbench : StaticBody3D, IInteractable
         if (tmesh == null)
         {
             tmesh = GetChild<MeshInstance3D>(0);
-            highlight = GD.Load<Material>("res://assets/Outline.tres");
+            highlight = GD.Load<Material>("res://assets/Visuals/Outline.tres");
         }
     }
 
@@ -61,25 +60,23 @@ public partial class Workbench : StaticBody3D, IInteractable
     {
         switch (Type)
         {
-            case StationType.Yatak:
+            case StationType.Bed:
                 trySleep();
                 break;
-            case StationType.Mikser:
+            case StationType.Mixer:
                 mixer();
                 break;
-            case StationType.Satış:
+            case StationType.Seller:
                 sat();
                 break;
-            case StationType.Ekstraksiyon:
+            case StationType.Extractor:
                 exteract();
-                break;
-            case StationType.Vent:
                 break;
         }
     }
     private void sat()
     {
-        GD.Print("sat amk");
+        GD.Print("Selling");
     }
 
     private void exteract()
@@ -95,15 +92,11 @@ public partial class Workbench : StaticBody3D, IInteractable
     {
         
 
-        if (!uyuyorMu && GameManager.Instance.günBiterMi())
+        if (!issleeping )
         {
-            uyuyorMu = true;
-            GameManager.Instance.günBitir();
-            uyuyorMu = false;
-        }
-        else
-        {
-            GD.Print($"Müşteri bitene kadar uyunmaz , kalan müşteri : {GameManager.Instance.kalanMusteri}");
+            issleeping = true;
+            GD.Print("Day Ended");
+            issleeping = false;
         }
     }
 }

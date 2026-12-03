@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="PharmachyPLusNew"
-run/main_scene="uid://l04mepj7hutg"
+run/main_scene="uid://cvixwov3cvyir"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cwjseawa47e76"]
+
+[ext_resource type="Texture2D" uid="uid://m0bx45m8cu8u" path="res://assets/Models/FuseBox/FuseBox_FuseBox_BaseColor64.png" id="1_6goba"]
+[ext_resource type="Texture2D" uid="uid://cj15pt0om57x6" path="res://assets/Models/FuseBox/FuseBox_FuseBox_Metallic64-FuseBox_Roughness64.png" id="2_l8aeg"]
+[ext_resource type="Texture2D" uid="uid://weyo5aduhl4f" path="res://assets/Models/FuseBox/FuseBox_FuseBox_Normal64.png" id="3_q4pps"]
+
+[resource]
+resource_name = "FuseBox"
+cull_mode = 2
+albedo_texture = ExtResource("1_6goba")
+metallic = 1.0
+metallic_texture = ExtResource("2_l8aeg")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_l8aeg")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_q4pps")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0

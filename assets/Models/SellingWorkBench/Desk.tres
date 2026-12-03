@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://51wke1713kcq"]
+
+[ext_resource type="Texture2D" uid="uid://bf5cwfpo8g8yi" path="res://assets/Models/SellingWorkBench/Tezgah_DeskTexture.png" id="1_u3f11"]
+
+[resource]
+resource_name = "Desk"
+cull_mode = 2
+albedo_texture = ExtResource("1_u3f11")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0

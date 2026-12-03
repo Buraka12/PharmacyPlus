@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bh4uw2lwklqrr"]
+
+[ext_resource type="Texture2D" uid="uid://bt2slkkptbwor" path="res://assets/Models/TestSellingModel/SatısNoktası_CarpetsTexture.png" id="1_g8vpq"]
+
+[resource]
+resource_name = "Carpets"
+cull_mode = 2
+albedo_texture = ExtResource("1_g8vpq")
+texture_filter = 2
+metadata/_gltf_primary_texture_coord = 0
