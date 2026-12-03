@@ -22,6 +22,7 @@
 ---
 
 ## ✨ Core Mechanics
+<img width="800" height="450" alt="RadialMenuDemo" src="https://github.com/user-attachments/assets/c60e893d-14cf-4512-b0f5-db4c0f1fefcc" />
 
 * **🎡 Radial Inventory & Quick-Equip System** — Hold the inventory key to open an 8-slot octagonal radial menu without breaking first-person immersion. Instead of a standard OS cursor, a virtual direction vector tracks relative mouse movement (`InputEventMouseMotion`) to snap selection onto each slice, equipping the chosen item's 3D model directly into the player's hand socket.
 * **🏗️ Decoupled Data & UI Architecture** — Built on custom `Resource` classes (`Inventory`, `InvSlot`, `InvItem`) separated from the UI layer (`RadialMenu`, `InvUISlot`) using C# `event Action` observers for automatic slot synchronization and item stacking.
